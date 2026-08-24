@@ -86,20 +86,16 @@ nav a:hover,nav a:focus-visible{color:var(--chalk)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
   outline:2px solid var(--peri);outline-offset:3px}
 
-.hero{padding:84px 0 88px;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
-@media(max-width:940px){.hero{grid-template-columns:1fr;gap:44px;padding:56px 0 64px}}
+.hero{padding:84px 28px 88px;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+@media(max-width:940px){.hero{grid-template-columns:1fr;gap:44px;padding:56px 28px 64px}}
 h1 em{font-style:normal;color:var(--amber)}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 26px}
 .credline{font-family:var(--mono);color:var(--muted);margin:0;
   border-left:2px solid var(--jade);padding-left:16px}
-.cred{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5em;
-  font-size:.88rem;line-height:1.8;padding:1px 0}
-.cred dt{margin:0;color:var(--muted);font-weight:400}
-.cred dd{margin:0;color:#C3CBE4}
-.cred-lead{font-size:1.06rem;line-height:1.55;padding-bottom:6px}
-.cred-lead dt{color:var(--jade);font-weight:600}
-.cred-lead dd{color:var(--chalk);font-weight:600}
-@media(max-width:420px){.cred-lead{font-size:.98rem}}
+.cred{font-size:clamp(.79rem,.82vw + .6rem,1.06rem);line-height:1.62;padding:2px 0}
+.cred dt,.cred dd{display:inline;margin:0;font-weight:600}
+.cred dt{color:var(--jade)}
+.cred dd{color:var(--chalk)}
 
 /* worked-problem panel */
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:28px}
@@ -125,6 +121,7 @@ h1 em{font-style:normal;color:var(--amber)}
 .panel-note b{color:var(--chalk);font-weight:600}
 
 section{padding:86px 0;border-top:1px solid var(--line)}
+#contact{scroll-margin-top:90px}
 @media(max-width:700px){section{padding:62px 0}}
 .section-head{max-width:56ch;margin-bottom:44px}
 .section-head p{color:var(--muted);margin-top:16px;margin-bottom:0}
@@ -149,6 +146,7 @@ section{padding:86px 0;border-top:1px solid var(--line)}
 .topics{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .topics li{font-family:var(--mono);font-size:.76rem;line-height:1.5;color:#C3CBE4;
   background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:9px 12px}
+.topics li.more{background:transparent;border-style:dashed;color:var(--muted)}
 
 .about{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
 @media(max-width:880px){.about{grid-template-columns:1fr;gap:34px}}
@@ -184,9 +182,14 @@ textarea{resize:vertical;min-height:100px}
 @media(max-width:560px){.two{grid-template-columns:1fr}}
 .formnote{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:14px}
 
-footer{border-top:1px solid var(--line);padding:34px 0;font-family:var(--mono);
+footer{border-top:1px solid var(--line);padding:34px 28px;font-family:var(--mono);
   font-size:.73rem;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--muted)}
+
+/* small phones: reclaim a little side padding so the credit lines stay single-line */
+@media(max-width:420px){
+  .wrap,.hero,footer{padding-left:20px;padding-right:20px}
+}
 
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -222,14 +225,14 @@ footer a{color:var(--muted)}
     <h1>Memorizing is what students do when nobody <em>showed them why</em>.</h1>
     <p class="lede">It works until it doesn't — usually the year a course stops rewarding it. That's not a missing talent, it's a method that ran out of room. I tutor high school and early college math, algebra through Calculus II.</p>
     <div class="hero-cta">
-      <a class="btn btn-solid" href="#book">Book a session</a>
+      <a class="btn btn-solid" href="#contact">Book a session</a>
       <a class="btn btn-ghost" href="#method">See how a session runs</a>
     </div>
     <dl class="credline">
-      <div class="cred cred-lead"><dt>Qualifications:</dt><dd>MS, pure mathematics</dd></div>
-      <div class="cred"><dt>Curriculum:</dt><dd>High school &amp; early college</dd></div>
-      <div class="cred"><dt>Format:</dt><dd>Online or in person</dd></div>
-      <div class="cred"><dt>Length:</dt><dd>60 or 90 minutes</dd></div>
+      <div class="cred"><dt>Qualifications:</dt> <dd>MS, pure mathematics</dd></div>
+      <div class="cred"><dt>Curriculum:</dt> <dd>High school &amp; early college</dd></div>
+      <div class="cred"><dt>Format:</dt> <dd>Online or in person</dd></div>
+      <div class="cred"><dt>Length:</dt> <dd>60 or 90 minutes</dd></div>
     </dl>
   </div>
 
@@ -298,13 +301,14 @@ footer a{color:var(--muted)}
     <div>
       <div class="worklabel" style="margin-top:0">Places people start</div>
       <ul class="topics">
-        <li>What a proof actually is</li>
-        <li>Infinity, and the sizes of it</li>
-        <li>Why the primes never run out</li>
-        <li>Geometry where parallel lines meet</li>
-        <li>Gödel, in plain language</li>
+        <li>Proof by induction</li>
+        <li>Proof by contradiction</li>
+        <li>Types of infinity</li>
+        <li>Modular arithmetic</li>
+        <li>The Riemann zeta function</li>
+        <li>Why there are infinitely many primes</li>
         <li>Where <i>e</i> comes from</li>
-        <li>Problems still unsolved</li>
+        <li class="more">&hellip;or something else entirely</li>
       </ul>
     </div>
   </div>
@@ -377,7 +381,7 @@ footer a{color:var(--muted)}
       </div>
     </div>
 
-    <div>
+    <div id="contact">
       <div class="eyebrow">Get in touch</div>
       <h2>Tell me what you're working on</h2>
       <p style="color:var(--muted);margin-top:14px">The textbook and the current assignment help most — I'll look at them before we meet so we're not spending your session on setup.</p>
