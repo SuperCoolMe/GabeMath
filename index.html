@@ -76,7 +76,9 @@ nav a:hover,nav a:focus-visible{color:var(--chalk)}
 
 .btn{display:inline-block;font-family:var(--mono);font-size:.79rem;font-weight:600;
   letter-spacing:.06em;text-decoration:none;padding:13px 22px;border-radius:2px;
-  border:1px solid transparent;cursor:pointer;transition:transform .16s,background .16s,border-color .16s}
+  border:1px solid transparent;cursor:pointer;-webkit-appearance:none;appearance:none;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:transform .16s,background .16s,border-color .16s}
 .btn-solid{background:var(--amber);color:var(--ink-deep)}
 .btn-solid:hover{transform:translateY(-2px);background:#FFC75E}
 .btn-ghost{border-color:var(--line);color:var(--chalk);background:transparent}
@@ -88,8 +90,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:940px){.hero{grid-template-columns:1fr;gap:44px;padding:56px 0 64px}}
 h1 em{font-style:normal;color:var(--amber)}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 26px}
-.credline{font-family:var(--mono);font-size:.78rem;color:var(--muted);line-height:1.9;
-  border-left:2px solid var(--jade);padding-left:14px}
+.credline{font-family:var(--mono);color:var(--muted);margin:0;
+  border-left:2px solid var(--jade);padding-left:16px}
+.cred{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5em;
+  font-size:.88rem;line-height:1.8;padding:1px 0}
+.cred dt{margin:0;color:var(--muted);font-weight:400}
+.cred dd{margin:0;color:#C3CBE4}
+.cred-lead{font-size:1.06rem;line-height:1.55;padding-bottom:6px}
+.cred-lead dt{color:var(--jade);font-weight:600}
+.cred-lead dd{color:var(--chalk);font-weight:600}
+@media(max-width:420px){.cred-lead{font-size:.98rem}}
 
 /* worked-problem panel */
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:28px}
@@ -132,6 +142,13 @@ section{padding:86px 0;border-top:1px solid var(--line)}
 @media(max-width:780px){.step{grid-template-columns:1fr;gap:10px;padding:24px}}
 .step .num{font-family:var(--mono);font-size:.75rem;color:var(--peri);letter-spacing:.1em}
 .step p{margin:0;color:var(--muted);font-size:.99rem}
+
+.curio{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+@media(max-width:880px){.curio{grid-template-columns:1fr;gap:30px}}
+.curio p{color:var(--muted)}
+.topics{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.topics li{font-family:var(--mono);font-size:.76rem;line-height:1.5;color:#C3CBE4;
+  background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:9px 12px}
 
 .about{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
 @media(max-width:880px){.about{grid-template-columns:1fr;gap:34px}}
@@ -208,11 +225,12 @@ footer a{color:var(--muted)}
       <a class="btn btn-solid" href="#book">Book a session</a>
       <a class="btn btn-ghost" href="#method">See how a session runs</a>
     </div>
-    <div class="credline">
-      MS, pure mathematics<br>
-      High school &amp; early college<br>
-      Online or in person · 60 or 90 minutes
-    </div>
+    <dl class="credline">
+      <div class="cred cred-lead"><dt>Qualifications:</dt><dd>MS, pure mathematics</dd></div>
+      <div class="cred"><dt>Curriculum:</dt><dd>High school &amp; early college</dd></div>
+      <div class="cred"><dt>Format:</dt><dd>Online or in person</dd></div>
+      <div class="cred"><dt>Length:</dt><dd>60 or 90 minutes</dd></div>
+    </dl>
   </div>
 
   <div class="panel">
@@ -269,6 +287,29 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+<section id="curiosity">
+  <div class="wrap curio">
+    <div>
+      <div class="eyebrow">No course attached</div>
+      <h2>Math for its own sake</h2>
+      <p style="margin-top:16px">Not everyone who books a session has a test coming. If you just want to see what's out there — what a proof actually is, where infinity stops behaving, why the primes never run out — that's a good enough reason to book an hour.</p>
+      <p>No syllabus, no grade, and no prerequisite past being curious. Tell me what caught your interest, or take something off the list and we'll follow it as far as you want to go.</p>
+    </div>
+    <div>
+      <div class="worklabel" style="margin-top:0">Places people start</div>
+      <ul class="topics">
+        <li>What a proof actually is</li>
+        <li>Infinity, and the sizes of it</li>
+        <li>Why the primes never run out</li>
+        <li>Geometry where parallel lines meet</li>
+        <li>Gödel, in plain language</li>
+        <li>Where <i>e</i> comes from</li>
+        <li>Problems still unsolved</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section id="method">
   <div class="wrap">
     <div class="section-head">
@@ -316,6 +357,7 @@ footer a{color:var(--muted)}
       <li><b>Format</b><span>Online or in person</span></li>
       <li><b>Length</b><span>60 or 90 minutes</span></li>
       <li><b>Bring</b><span>Your textbook and the assignment you're on</span></li>
+      <li><b>Also</b><span>Math for its own sake — no course required</span></li>
     </ul>
   </div>
 </section>
@@ -361,6 +403,7 @@ footer a{color:var(--muted)}
               <option>Calculus I</option>
               <option>Calculus II</option>
               <option>SAT or ACT math</option>
+              <option>Math for its own sake — no course</option>
               <option>Not sure / something else</option>
             </select>
           </div>
@@ -374,8 +417,8 @@ footer a{color:var(--muted)}
           </div>
         </div>
         <div class="field">
-          <label for="book">Textbook</label>
-          <input id="book" type="text" placeholder="Larson, Precalculus, 10th ed. — or &ldquo;not sure&rdquo;">
+          <label for="textbook">Textbook</label>
+          <input id="textbook" type="text" placeholder="Larson, Precalculus, 10th ed. — or &ldquo;not sure&rdquo;">
         </div>
         <div class="field">
           <label for="assign">What you're working on now</label>
@@ -402,24 +445,57 @@ footer a{color:var(--muted)}
 <script>
 (function(){
   var TO='gabrielcrhodes@gmail.com';
-  document.getElementById('send').addEventListener('click',function(){
-    var n=document.getElementById('name').value.trim();
-    var e=document.getElementById('email').value.trim();
-    var c=document.getElementById('course').value;
-    var l=document.getElementById('length').value;
-    var b=document.getElementById('book').value.trim();
-    var a=document.getElementById('assign').value.trim();
-    var m=document.getElementById('msg').value.trim();
-    var note=document.getElementById('note');
+  var btn=document.getElementById('send');
+  var note=document.getElementById('note');
+  if(!btn||!note)return;
+
+  var DEFAULT_NOTE=note.textContent;
+
+  function val(id){
+    var el=document.getElementById(id);
+    return (el&&typeof el.value==='string')?el.value.trim():'';
+  }
+  function say(text,color){
+    note.textContent=text;
+    note.style.color=color;
+  }
+
+  function send(){
+    var n=val('name'), e=val('email');
     if(!n||!e){
-      note.textContent='Add your name and email so I can write back.';
-      note.style.color='var(--rose)';
+      say('Add your name and email so I can write back.','var(--rose)');
       return;
     }
-    note.textContent='Opens your email app with this message ready to send.';
-    note.style.color='var(--muted)';
-    var body='Name: '+n+'\nEmail: '+e+'\nCourse: '+c+'\nSession length: '+l+'\nTextbook: '+(b||'—')+'\nCurrent assignment: '+(a||'—')+'\n\nWhere I am stuck:\n'+m;
-    window.location.href='mailto:'+TO+'?subject='+encodeURIComponent('Tutoring — '+c)+'&body='+encodeURIComponent(body);
+    var c=val('course'), l=val('length');
+    var b=val('textbook'), a=val('assign'), m=val('msg');
+
+    var body='Name: '+n+'\nEmail: '+e+'\nCourse: '+c+'\nSession length: '+l+
+             '\nTextbook: '+(b||'\u2014')+'\nCurrent assignment: '+(a||'\u2014')+
+             '\n\nWhere I am stuck:\n'+m;
+    var url='mailto:'+TO+'?subject='+encodeURIComponent('Tutoring \u2014 '+c)+
+            '&body='+encodeURIComponent(body);
+
+    say(DEFAULT_NOTE,'var(--muted)');
+
+    // An anchor click is handled more reliably than a location assignment on
+    // iOS and Android, where mailto: is an app handoff rather than a navigation.
+    var link=document.createElement('a');
+    link.href=url;
+    link.style.display='none';
+    document.body.appendChild(link);
+    try{ link.click(); }catch(err){ window.location.href=url; }
+    setTimeout(function(){
+      if(link.parentNode)link.parentNode.removeChild(link);
+    },1000);
+  }
+
+  btn.addEventListener('click',function(ev){
+    ev.preventDefault();
+    try{
+      send();
+    }catch(err){
+      say('Something went wrong \u2014 email me directly at '+TO,'var(--rose)');
+    }
   });
 })();
 </script>
