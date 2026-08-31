@@ -150,6 +150,9 @@ section{padding:86px 0;border-top:1px solid var(--line)}
 
 .about{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
 @media(max-width:880px){.about{grid-template-columns:1fr;gap:34px}}
+.portrait{display:block;width:100%;height:auto;border-radius:4px;
+  border:1px solid var(--line);margin-bottom:26px}
+@media(max-width:880px){.portrait{max-width:300px}}
 .facts{list-style:none;margin:0;padding:0}
 .facts li{font-family:var(--mono);font-size:.8rem;color:var(--muted);
   padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:16px}
@@ -354,7 +357,13 @@ footer a{color:var(--muted)}
       <p>My degree is a master's in pure mathematics. That mostly matters here for one reason: I know where rules you're being asked to memorize come from, so when something doesn't make sense I can go back a step instead of saying "that's just how it is."</p>
       <p>I've also spent a lot of time grading solutions and writing the rubrics used to grade them.</p>
     </div>
-    <ul class="facts">
+    <div>
+      <img class="portrait" src="gabriel-rhodes.jpg"
+           srcset="gabriel-rhodes-600.jpg 480w, gabriel-rhodes.jpg 800w"
+           sizes="(max-width:880px) 300px, 420px"
+           width="800" height="1000" loading="lazy" decoding="async"
+           alt="Gabriel Rhodes, smiling, in a hoodie covered with handwritten math formulas">
+      <ul class="facts">
       <li><b>Degree</b><span>MS, pure mathematics</span></li>
       <li><b>Teaches</b><span>Algebra through Calculus II, SAT &amp; ACT</span></li>
       <li><b>Students</b><span>High school and early college</span></li>
@@ -362,7 +371,8 @@ footer a{color:var(--muted)}
       <li><b>Length</b><span>60 or 90 minutes</span></li>
       <li><b>Bring</b><span>Your textbook and the assignment you're on</span></li>
       <li><b>Also</b><span>Math for its own sake — no course required</span></li>
-    </ul>
+      </ul>
+    </div>
   </div>
 </section>
 
