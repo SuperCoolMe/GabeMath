@@ -184,6 +184,12 @@ textarea{resize:vertical;min-height:100px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:560px){.two{grid-template-columns:1fr}}
 .formnote{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:14px}
+.callrow{font-family:var(--mono);font-size:.78rem;color:var(--muted);
+  margin:20px 0 0;display:flex;align-items:baseline;gap:.65em;flex-wrap:wrap}
+.callrow a{color:var(--amber);font-weight:600;font-size:1.04rem;text-decoration:none;
+  white-space:nowrap;border-bottom:1px solid rgba(242,180,65,.38);padding-bottom:1px;
+  touch-action:manipulation}
+.callrow a:hover,.callrow a:focus-visible{border-bottom-color:var(--amber)}
 
 footer{border-top:1px solid var(--line);padding:34px 28px;font-family:var(--mono);
   font-size:.73rem;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -395,6 +401,7 @@ footer a{color:var(--muted)}
       <div class="eyebrow">Get in touch</div>
       <h2>Tell me what you're working on</h2>
       <p style="color:var(--muted);margin-top:14px">The textbook and the current assignment help most — I'll look at them before we meet so we're not spending your session on setup.</p>
+      <p class="callrow">Rather call or text?<a href="tel:+16508671296">(650) 867-1296</a></p>
       <div style="margin-top:28px">
         <div class="two">
           <div class="field">
@@ -453,6 +460,7 @@ footer a{color:var(--muted)}
 
 <footer class="wrap">
   <span>Gabriel Rhodes &middot; Math tutoring</span>
+  <span><a href="tel:+16508671296">(650) 867-1296</a></span>
   <span><a href="mailto:gabrielcrhodes@gmail.com">gabrielcrhodes@gmail.com</a></span>
 </footer>
 
@@ -508,7 +516,7 @@ footer a{color:var(--muted)}
     try{
       send();
     }catch(err){
-      say('Something went wrong \u2014 email me directly at '+TO,'var(--rose)');
+      say('Something went wrong \u2014 email '+TO+' or call (650) 867-1296','var(--rose)');
     }
   });
 })();
